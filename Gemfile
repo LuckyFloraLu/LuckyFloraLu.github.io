@@ -8,7 +8,9 @@ source "https://rubygems.org"
 #
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
-gem "jekyll", "~> 3.9"
+# This site is built by GitHub Pages with its own pinned Jekyll 3.9 toolchain,
+# which ignores this Gemfile. For local preview we run Jekyll 4.x.
+gem "jekyll", "~> 4.4"
 
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 # gem "minima", "~> 2.0"
@@ -31,3 +33,6 @@ gem "wdm", "~> 0.2" if Gem.win_platform?
 
 gem "webrick", "~> 1.7"
 gem "kramdown-parser-gfm"
+
+# Ruby 3.4 no longer ships bigdecimal as a default gem, but Liquid 4.x still requires it.
+gem "bigdecimal", "~> 3.1"
