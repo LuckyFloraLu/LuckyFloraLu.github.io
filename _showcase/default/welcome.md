@@ -2,22 +2,26 @@
 show: true
 width: 8
 date: 2024-01-12 00:01:00 +0800
+group_en: "Showcase examples"
+group_zh: "展示示例"
+title_en: "Welcome to Showcase"
+title_zh: "欢迎使用展示页"
+meta_en: "Template example"
+meta_zh: "模板示例"
 ---
 
-<div class="p-4">
-    <h2>Welcome to Showcase!</h2>
-    <hr />
-    <p>
-        <code>Showcase</code> is a page where you can show off almost anything you want. It can be the photo of your pets, your favorite books, your favorite projects, or anything else you want to show to the world.
-    </p>
-    <p>
-        You can create a new showcase item by creating a new file in the <code>_showcase</code> folder. It gives you the highest flexibility to customize the item using any HTML code.
-    </p>
-    <p>
-        Cards are ordered by the <code>date</code> field in the front matter in descending order. The <code>width</code> field is used to determine the width of the card, ranging from 1 to 12.
-        Layout is done by the <a href="https://masonry.desandro.com/" target="_blank">Masonry</a> library.
-    </p>
-    <p>
-        For a tidy layout, it is recommended to set the width of the cards to be either multiple of 3 or multiple of 4 for all cards, except for small badges that do not take up much space (width=1).
-    </p>
-</div>
+**EN**
+
+Showcase is a page for anything you want to share: photos, books, favourite projects, or other work. This sample is adapted from the original template's welcome card.
+
+- Add an item by copying a file in `_showcase/default/`.
+- Set `width` to 1–12 to control the card width (3, 4, 6, 8 and 12 work best).
+- Cards are ordered by `date`, newest first.
+
+**ZH**
+
+展示页可以放你想分享的任何内容：照片、书、喜欢的项目或其他作品。这个示例改编自原模板的欢迎卡片。
+
+- 新增条目时，复制 `_showcase/default/` 里的示例文件。
+- `width` 控制卡片宽度（1–12），常用 3、4、6、8、12。
+- 卡片按 `date` 倒序排列。

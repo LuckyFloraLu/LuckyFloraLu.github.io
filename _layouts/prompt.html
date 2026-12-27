@@ -1,15 +1,52 @@
 <!DOCTYPE html>
-<html class="h-100">
+<html class="h-100" lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{{ page.title }}</title>
+
+    {% assign page_title_en = page.title_en | default: page.title %}
+    {% assign page_title_zh = page.title_zh | default: page_title_en %}
+    <title data-en="{{ page_title_en | escape }}" data-zh="{{ page_title_zh | escape }}">{{ page_title_en }}</title>
+
+    <script>
+        (function () {
+            var lang = 'en';
+            try {
+                var queryLang = new URLSearchParams(window.location.search).get('lang');
+                if (queryLang === 'zh' || queryLang === 'en') {
+                    lang = queryLang;
+                    try { localStorage.setItem('flora-lang', lang); } catch (e) {}
+                } else {
+                    var savedLang = localStorage.getItem('flora-lang');
+                    if (savedLang === 'zh' || savedLang === 'en') {
+                        lang = savedLang;
+                    } else {
+                        var browserLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+                        lang = browserLang.indexOf('zh') === 0 ? 'zh' : 'en';
+                    }
+                }
+            } catch (e) {}
+
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+            var titleElement = document.querySelector('title[data-en][data-zh]');
+            if (titleElement) {
+                var nextTitle = titleElement.getAttribute('data-' + lang);
+                if (nextTitle) {
+                    document.title = nextTitle;
+                }
+            }
+        })();
+    </script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/lxgwwenkai-regular.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/lxgwwenkai-bold.css">
 </head>
 <style type="text/css">
     .container {

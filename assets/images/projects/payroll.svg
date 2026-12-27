@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">International payroll illustration</title>
+  <desc id="desc">A globe connected to a payroll card with checked line items.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfaf6"/>
+      <stop offset="1" stop-color="#f0ece3"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2b3a34" flood-opacity="0.10"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="430" y="115" width="295" height="355" rx="24"/>
+    </clipPath>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#c7943a"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="120" cy="90" r="125" fill="#e7e1d5" opacity="0.65"/>
+  <circle cx="705" cy="530" r="155" fill="#e9e3d7" opacity="0.55"/>
+  <circle cx="690" cy="75" r="7" fill="#3d6f95" opacity="0.55"/>
+
+  <circle cx="235" cy="300" r="140" fill="#ffffff" stroke="#3d6f95" stroke-width="5"/>
+  <g fill="none" stroke="#a9bfce" stroke-width="3">
+    <ellipse cx="235" cy="300" rx="58" ry="140"/>
+    <ellipse cx="235" cy="300" rx="20" ry="140"/>
+    <line x1="95" y1="300" x2="375" y2="300"/>
+    <path d="M104 238 Q235 208 366 238"/>
+    <path d="M104 362 Q235 392 366 362"/>
+  </g>
+
+  <g fill="#4c7f6a" opacity="0.78">
+    <path d="M172 195 C192 173 228 173 243 190 C256 206 243 221 222 226 C201 231 177 223 167 209 Z"/>
+    <path d="M208 334 C232 318 267 323 277 343 C285 364 267 379 247 382 C222 385 201 369 197 353 Z"/>
+    <path d="M287 250 C302 242 320 248 326 261 C331 276 319 286 305 288 C289 290 279 276 279 264 Z"/>
+  </g>
+
+  <path d="M188 238 C213 272 233 322 254 346 C274 370 300 310 312 270" fill="none" stroke="#c7943a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11"/>
+  <circle cx="188" cy="238" r="8" fill="#c7943a"/>
+  <circle cx="254" cy="346" r="8" fill="#c7943a"/>
+  <circle cx="312" cy="270" r="8" fill="#c7943a"/>
+
+  <path d="M338 391 C372 426 400 437 422 434" fill="none" stroke="#c7943a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11" marker-end="url(#arrow)"/>
+
+  <g filter="url(#soft)">
+    <rect x="430" y="115" width="295" height="355" rx="24" fill="#ffffff"/>
+  </g>
+  <g clip-path="url(#cardClip)">
+    <rect x="430" y="115" width="295" height="76" fill="#2f4f45"/>
+    <circle cx="468" cy="153" r="20" fill="#f7f2e7"/>
+    <text x="468" y="162" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#2f4f45">$</text>
+    <line x1="502" y1="146" x2="684" y2="146" stroke="#f7f2e7" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+    <line x1="502" y1="166" x2="640" y2="166" stroke="#f7f2e7" stroke-width="9" stroke-linecap="round" opacity="0.65"/>
+
+    <g fill="none" stroke="#d8d2c6" stroke-width="10" stroke-linecap="round">
+      <line x1="492" y1="238" x2="682" y2="238"/>
+      <line x1="492" y1="284" x2="652" y2="284"/>
+      <line x1="492" y1="330" x2="672" y2="330"/>
+      <line x1="492" y1="376" x2="612" y2="376"/>
+      <line x1="492" y1="422" x2="662" y2="422"/>
+    </g>
+    <g fill="#4c7f6a">
+      <circle cx="464" cy="238" r="13"/>
+      <circle cx="464" cy="284" r="13"/>
+      <circle cx="464" cy="330" r="13"/>
+      <circle cx="464" cy="376" r="13"/>
+      <circle cx="464" cy="422" r="13"/>
+    </g>
+    <g fill="none" stroke="#f7f2e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M457 238 l5 5 l9 -10"/>
+      <path d="M457 284 l5 5 l9 -10"/>
+      <path d="M457 330 l5 5 l9 -10"/>
+      <path d="M457 376 l5 5 l9 -10"/>
+      <path d="M457 422 l5 5 l9 -10"/>
+    </g>
+  </g>
+
+  <circle cx="700" cy="140" r="37" fill="#f7f2e7"/>
+  <path d="M681 140 L695 154 L721 124" fill="none" stroke="#2f4f45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

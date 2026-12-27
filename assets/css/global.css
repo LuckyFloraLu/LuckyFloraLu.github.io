@@ -5,6 +5,10 @@ body {
     padding-top: 5.0rem;
 }
 
+html[data-lang="zh"] body {
+    font-family: "Lato", "LXGW WenKai", "霞鹜文楷", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
     font-weight: 700;
@@ -62,6 +66,52 @@ h1, h2, h3, h4, h5, h6,
 .cover-image {
     width: 180px;
     max-height: 120px;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: #f3efe6;
+}
+
+.selfmedia-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Markdown bodies in Experience and Projects (paragraphs, lists). */
+.resume-content {
+    margin-top: 0.35rem;
+}
+.resume-content p {
+    margin-bottom: 0.55rem;
+}
+.resume-content ul,
+.resume-content ol {
+    margin-bottom: 0.55rem;
+    padding-left: 1.2rem;
+}
+.resume-content li {
+    margin-bottom: 0.2rem;
+}
+.resume-content p:last-child,
+.resume-content ul:last-child,
+.resume-content ol:last-child {
+    margin-bottom: 0;
+}
+.resume-content li:last-child {
+    margin-bottom: 0;
+}
+.resume-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.375rem;
 }
 
 .abstract-body {
@@ -148,5 +198,35 @@ div.lazy {
 @media (prefers-reduced-motion: reduce) {
     .carousel-indicators button {
         transition: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Bilingual content visibility
+   The head script sets <html data-lang="en|zh"> before the first paint.
+   -------------------------------------------------------------------------- */
+html[data-lang="zh"] .lang-en,
+html:not([data-lang="zh"]) .lang-zh {
+    display: none !important;
+}
+
+/* Keep the language link visible at the top right on small screens. */
+.navbar-brand {
+    order: 1;
+}
+.navbar-controls {
+    order: 2;
+    display: flex;
+    align-items: center;
+}
+.navbar-collapse {
+    order: 3;
+}
+@media (min-width: 576px) {
+    .navbar-controls {
+        order: 3;
+    }
+    .navbar-collapse {
+        order: 2;
     }
 }

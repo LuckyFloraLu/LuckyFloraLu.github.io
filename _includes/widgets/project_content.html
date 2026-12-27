@@ -1,0 +1,11 @@
+{% assign item = include.item %}
+<div class="{{ include.class | default: 'p-4' }}">
+    <h5><span class="lang-en">{{ item.title_en }}</span><span class="lang-zh">{{ item.title_zh }}</span></h5>
+    {% if item.meta_en or item.meta_zh %}
+    <p class="small text-muted mb-2"><span class="lang-en">{{ item.meta_en }}</span><span class="lang-zh">{{ item.meta_zh }}</span></p>
+    {% endif %}
+    {% assign project_body = item.content | strip %}
+    {% if project_body != "" %}
+        {% include bilingual_markdown.html content=item.content class="small project-summary" %}
+    {% endif %}
+</div>

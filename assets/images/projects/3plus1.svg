@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">3+1 framework illustration</title>
+  <desc id="desc">Three data cards beside a fourth block marked plus one.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfaf6"/>
+      <stop offset="1" stop-color="#f0ece3"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#2b3a34" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="120" cy="90" r="130" fill="#e7e1d5" opacity="0.70"/>
+  <circle cx="710" cy="530" r="155" fill="#e9e3d7" opacity="0.55"/>
+  <circle cx="640" cy="70" r="8" fill="#c7943a" opacity="0.65"/>
+  <circle cx="70" cy="500" r="6" fill="#3d6f95" opacity="0.55"/>
+
+  <g filter="url(#soft)">
+    <rect x="78" y="178" width="112" height="264" rx="22" fill="#ffffff" stroke="#3d6f95" stroke-width="5"/>
+    <rect x="220" y="132" width="112" height="310" rx="22" fill="#ffffff" stroke="#4c7f6a" stroke-width="5"/>
+    <rect x="362" y="200" width="112" height="242" rx="22" fill="#ffffff" stroke="#c7943a" stroke-width="5"/>
+  </g>
+
+  <circle cx="108" cy="218" r="13" fill="#3d6f95"/>
+  <circle cx="250" cy="172" r="13" fill="#4c7f6a"/>
+  <circle cx="392" cy="240" r="13" fill="#c7943a"/>
+
+  <g stroke="#d8d2c6" stroke-width="10" stroke-linecap="round">
+    <line x1="102" y1="262" x2="160" y2="262"/>
+    <line x1="102" y1="292" x2="146" y2="292"/>
+    <line x1="102" y1="322" x2="154" y2="322"/>
+
+    <line x1="244" y1="218" x2="302" y2="218"/>
+    <line x1="244" y1="248" x2="288" y2="248"/>
+    <line x1="244" y1="278" x2="300" y2="278"/>
+    <line x1="244" y1="308" x2="274" y2="308"/>
+
+    <line x1="386" y1="286" x2="444" y2="286"/>
+    <line x1="386" y1="316" x2="430" y2="316"/>
+    <line x1="386" y1="346" x2="438" y2="346"/>
+  </g>
+
+  <path d="M492 298 C515 298 520 298 538 298" fill="none" stroke="#b3a78f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <circle cx="540" cy="298" r="7" fill="#c7943a"/>
+
+  <g filter="url(#soft)">
+    <rect x="556" y="160" width="184" height="280" rx="30" fill="#2f4f45"/>
+  </g>
+  <text x="648" y="340" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="112" font-weight="800" fill="#f7f2e7">+1</text>
+  <path d="M600 390 L620 410 L658 368" fill="none" stroke="#c7943a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

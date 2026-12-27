@@ -2,17 +2,21 @@
 {% assign hide_bottom_border = include.hide_bottom_border %}
 {% assign first = include.first %}
 {% assign last = include.last %}
+{% assign card_title_en = item.title_en | default: item.title %}
+{% assign card_title_zh = item.title_zh | default: card_title_en %}
 
 <div class="border-bottom border-gray p-3 {% if hide_bottom_border %}border-0{% endif %}">
     <div class="row">
         <div class="col-12">
             <h5 class="mb-2">
                 <a href="{{ item.url | relative_url }}" class="text-dark text-decoration-none">
-                    {{ item.title }}
+                    <span class="lang-en">{{ card_title_en }}</span><span class="lang-zh">{{ card_title_zh }}</span>
                 </a>
             </h5>
             <div class="text-muted small mb-2">
-                <i class="fas fa-calendar-alt"></i> {{ item.date | date: "%B %d, %Y" }}
+                <i class="fas fa-calendar-alt"></i>
+                <span class="lang-en">{{ item.date | date: "%B %d, %Y" }}</span>
+                <span class="lang-zh">{{ item.date | date: "%Y年%m月%d日" }}</span>
                 {% if item.tags %}
                     <span class="ml-3">
                         <i class="fas fa-tags"></i>
@@ -23,7 +27,9 @@
                 {% endif %}
             </div>
             <div class="text-muted small">
-                {% if item.excerpt %}
+                {% if item.excerpt_en %}
+                    <span class="lang-en">{{ item.excerpt_en }}</span><span class="lang-zh">{{ item.excerpt_zh | default: item.excerpt_en }}</span>
+                {% elsif item.excerpt %}
                     {{ item.excerpt | strip_html | truncate: 500 }}
                 {% else %}
                     {{ item.content | strip_html | truncate: 500 }}
@@ -31,7 +37,7 @@
             </div>
             <div class="mt-2">
                 <a href="{{ item.url | relative_url }}">
-                    Read more <i class="fas fa-angle-double-right"></i>
+                    {% include tr.html key="read_more" %} <i class="fas fa-angle-double-right"></i>
                 </a>
             </div>
         </div>

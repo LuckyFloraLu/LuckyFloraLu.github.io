@@ -1,0 +1,33 @@
+{% assign projects = site.showcase | where: "homepage", true | sort: "date" | reverse %}
+{% if projects.size > 0 %}
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
+    <h6 class="border-bottom border-gray p-3 mb-0">
+        <i class="fas fa-diagram-project"></i> {% include tr.html key="projects_title" %}
+    </h6>
+    <div class="px-3 pb-1">
+        {% for item in projects %}
+        <div class="{% unless forloop.last %}border-bottom border-gray{% endunless %}">
+            {% if item.image %}
+            <div class="row no-gutters">
+                <div class="col-12 col-md-3">
+                    <div class="p-3 pb-0 pb-md-3 pr-md-0">
+                        <img
+                            src="{{ item.image | relative_url }}"
+                            alt="{{ item.image_alt | default: 'Project illustration' }}"
+                            class="project-image w-100 rounded-sm"
+                            loading="lazy"
+                            decoding="async">
+                    </div>
+                </div>
+                <div class="col-12 col-md-9">
+                    {% include widgets/project_content.html item=item %}
+                </div>
+            </div>
+            {% else %}
+            {% include widgets/project_content.html item=item %}
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}

@@ -1,0 +1,36 @@
+{%- assign raw = include.content | default: "" -%}
+{%- assign en_marker = "<p><strong>EN</strong></p>" -%}
+{%- assign zh_marker = "<p><strong>ZH</strong></p>" -%}
+{%- assign has_en = false -%}
+{%- assign has_zh = false -%}
+{%- if raw contains en_marker -%}{%- assign has_en = true -%}{%- endif -%}
+{%- if raw contains zh_marker -%}{%- assign has_zh = true -%}{%- endif -%}
+
+{%- if has_en or has_zh -%}
+  {%- if has_en -%}
+    {%- assign en_html = raw | split: en_marker | last -%}
+    {%- if has_zh -%}
+      {%- assign en_html = en_html | split: zh_marker | first -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if has_zh -%}
+    {%- assign zh_html = raw | split: zh_marker | last -%}
+    {%- if has_en -%}
+      {%- assign zh_html = zh_html | split: en_marker | first -%}
+    {%- endif -%}
+  {%- endif -%}
+  <div class="resume-content {{ include.class | default: 'small' }}">
+    {%- if has_en and has_zh -%}
+      <div class="lang-en">{{ en_html }}</div>
+      <div class="lang-zh">{{ zh_html }}</div>
+    {%- elsif has_en -%}
+      <div class="lang-en">{{ en_html }}</div>
+      <div class="lang-zh">{{ en_html }}</div>
+    {%- else -%}
+      <div class="lang-en">{{ zh_html }}</div>
+      <div class="lang-zh">{{ zh_html }}</div>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div class="resume-content {{ include.class | default: 'small' }}">{{ raw }}</div>
+{%- endif -%}

@@ -1,99 +1,163 @@
-# academic-homepage
+# Flora Lu — personal site
 
-[![Preview](assets/images/etc/preview.png)](https://luost26.github.io/academic-homepage/)
+Personal homepage for Flora Lu, built on the
+[academic-homepage](https://github.com/luost26/academic-homepage) Jekyll template.
+The template's original visual style is kept intact; the site is populated with
+content from Flora's resumes and extended with a bilingual (English / 中文)
+language switch.
 
-[![pages-build-deployment](https://github.com/luost26/academic-homepage/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/luost26/academic-homepage/actions/workflows/pages/pages-build-deployment)
-[![Hits](https://hits.sh/github.com/luost26/academic-homepage.svg?view=today-total)](https://hits.sh/github.com/luost26/academic-homepage/)
-[![GitHub stars](https://img.shields.io/github/stars/luost26/academic-homepage)](https://github.com/luost26/academic-homepage)
-[![GitHub forks](https://img.shields.io/github/forks/luost26/academic-homepage)](https://github.com/luost26/academic-homepage/forks)
-<!--[![W3C Validation](https://img.shields.io/w3c-validation/html?targetUrl=https%3A%2F%2Fluost26.github.io%2Facademic-homepage)](https://validator.nu/?doc=https%3A%2F%2Fluost26.github.io%2Facademic-homepage)-->
+For Windows ARM64 setup and step-by-step content editing instructions in
+Chinese, see **[使用手册.md](使用手册.md)**.
 
-A GitHub Pages (Jekyll) template for personal academic website. Click [here](https://luost26.github.io/academic-homepage/) to see the demo.
+## Preview locally
 
-## Variants
+```bash
+bundle install
+bundle exec jekyll serve
+```
 
-Explore alternative visual styles in their own repositories.
+Open <http://127.0.0.1:4000/>.
 
-| Variant | Style | Preview | Links |
-| --- | --- | --- | --- |
-| Frutiger Aero | Vista-inspired frosted glass, glossy icons, and nature imagery. | <img src="assets/images/variants/frutiger-aero.jpg" alt="Frutiger Aero homepage screenshot" width="320"> | [Repository](https://github.com/luost26/academic-homepage-frutiger-aero) · [Live demo](https://luost26.github.io/academic-homepage-frutiger-aero/) |
-| Nostalgia 1990s | Windows 95/98-style silver bevels, native classic icons, and pixel-grid typography. | <img src="assets/images/variants/nostalgia-1990s.jpg" alt="Nostalgia 1990s homepage screenshot" width="320"> | [Repository](https://github.com/luost26/academic-homepage-nostalgia-1990s) · [Live demo](https://luost26.github.io/academic-homepage-nostalgia-1990s/) |
+The language switch is the `中文` / `EN` link at the top right (it stays visible
+on small screens too). It remembers the choice in `localStorage`, and a URL can
+also force a language with `?lang=zh` or `?lang=en`. When no choice
+is stored, the first visit follows the browser language.
 
-## User Community
+## Site structure
 
-[🏡](https://luost.me/)
-[:star:](https://cch1999.github.io/)
-[:star:](https://kyrrego.github.io/)
-[:star:](https://ced3-han.github.io/)
-[:star:](https://lihengchen.com/)
-[:star:](https://hpwang-whu.github.io/)
-[:star:](https://zhang-yingyi.github.io/)
-[:star:](https://wby24.github.io/)
-[:star:](https://pengfeixu.com/)
-[:star:](https://boqiuphd.github.io/)
-[:star:](https://www.huabing.li/)
-[:star:](https://xiecuiying.github.io/)
-[:star:](https://hannyang.github.io/)
-[:star:](https://king-play.github.io/)
-[🤖](https://andrewcwlee.github.io)
-[:star:](https://laiyao1.github.io)
-[🌜](https://tmsultan.github.io)
-[🚀](https://zaxguo.github.io)
-[:gemini:](https://hongyang-du.github.io)
-[:star:](https://thuanz123.github.io)
-[🧬](https://gdalba.github.io/)
-[:star:](https://yhhan.com/)
-[🌔](https://chen-huaneng.github.io/academic)
-[:star:](https://jwklee.github.io/)
-[😼](https://onethousandwu.com/)
-[🔬](https://kwen-chen.github.io/)
-[🧑‍🔬](https://shengxiang-lin.github.io/)
-[🗣️](https://henry-h22.github.io/)
-[🍠](https://xingyuliuxyl.com/)
-[:star:](https://melanthera-biflora.github.io/)
+The homepage keeps the template's first layout: the sticky profile card on the
+left, with all content on the right in a single column (About, Education &
+Honors, Experience, Projects, Self-media). Education and Honors & Awards share
+one card in two columns; Experience is its own card directly below. The News
+section was removed from the homepage; the `Publications` section and the
+second homepage layout have been removed.
 
-:hugs: Feel free to tell us if you are using this template for your website by creating an issue [here](https://github.com/luost26/academic-homepage/issues/new?assignees=&labels=&projects=&template=user-report.md&title=I+am+using+this+template%21).
+Blog and Showcase include a few published examples from the original template:
+two posts in `_posts/` and three cards in `_showcase/default/`. They are meant
+to be copied and edited, or hidden by setting `published: false` /
+`show: false`. The project cards live in `_showcase/` with `homepage: true` and
+render in the homepage Projects section, with a thumbnail on the left of each
+project.
 
-### Acknowledgements
+| Path | What it contains |
+| --- | --- |
+| `_data/profile.yml` | Name, headline, concise bio, email/social links, education, and honors. Paragraph-and-list content for Experience, Projects, and Self-media lives in Markdown files instead. |
+| `_experience/` | Work experience entries, one Markdown file per role. Front matter holds the name/department/position/period; the body is Markdown. |
+| `_selfmedia/` | Self-media entries. Front matter holds the account name, stats, and image; the body is Markdown. |
+| `_news/` | News entries, currently not rendered on the homepage. Each file still needs `title_en`, `title_zh`, and `date`. |
+| `_posts/` | Blog posts. Includes two published examples: a full Markdown reference and a short quick-start post. The personal post remains unpublished (`published: false`). |
+| `_showcase/` | Project cards with `homepage: true` appear in the homepage Projects section; items with `show: true` appear on Showcase. The `_showcase/default/` examples are published; the `beyond/` and `projects/` cards are currently hidden. Project files keep title/meta/image in front matter and the description as Markdown. |
+| `_data/navigation.yml` | Top navigation (Home / Blog / Showcase). |
+| `_data/i18n.yml` | Small interface labels (About Me, Education, Experience, Honors & Awards, News, Projects, Self-media, Read more, language-switch aria labels). |
+| `index.html` | Homepage (layout 1): profile, About, Education & Honors, Experience, Projects, Self-media. |
+| `blog.html` / `_layouts/blog_post.html` | Blog index and post layout. |
+| `showcase.html` | Showcase page. |
+| `_includes/widgets/projects_card.html` | Homepage Projects section. Uses each project's `image` field as a left thumbnail. |
+| `_includes/widgets/project_content.html` | Shared project title/meta/Markdown-body renderer used by Projects and Showcase. |
+| `_includes/bilingual_markdown.html` | Splits a Markdown body into `**EN**` / `**ZH**` sections and wraps each in a language span. |
+| `_includes/widgets/selfmedia_card.html` | Homepage Self-media card. Renders each `_selfmedia/` entry with its image on the left and Markdown description on the right. |
+| `_includes/` | Profile card, About card, Experience card, Education & Honors card, Projects card, Self-media card, News card (unused), Blog card. |
+| `assets/js/i18n.js` | Language toggle behavior and translated title/aria attributes. |
+| `assets/css/global.css` | Original template stylesheet plus the bilingual visibility rule, the project and Self-media thumbnail styles, and the paragraph/list spacing for Markdown bodies. |
+| `assets/images/logos/` | University crests for the Education section. |
+| `assets/images/photos/portrait.jpg` | Profile portrait (the template's original cat image). |
+| `assets/images/projects/` | Thumbnails used on the left of homepage project cards. |
+| `assets/images/selfmedia/` | Left-hand image for the Self-media card. |
+| `assets/images/covers/`, `assets/images/etc/` | Sample images used by the restored blog and Showcase examples. |
 
-The improvements of this template have been inspired by the customizations and feedbacks from the following users:
-- 😼 [onethousandwu.com](https://onethousandwu.com/): increased corner radius [[Repo]](https://github.com/oneThousand1000/oneThousand1000.github.io)
-- :star: [shiwonkim.github.io](https://shiwonkim.github.io/): two-column main page layout [[Repo]](https://github.com/shiwonkim/shiwonkim.github.io)
-- :star: [yqxie99.github.io](https://yqxie99.github.io/): blog feature [[Repo]](https://github.com/YQXie99/YQXie99.github.io/tree/feat/add_blog_page)
-- :star: [kwen-chen.github.io](https://kwen-chen.github.io/): blog feature [[Repo]](https://github.com/Kwen-Chen/Kwen-Chen.github.io)
+### Hidden content
 
-## Need Help?
+Some of the personal content is preserved but hidden:
 
-If you run into **any** issues while using this template, or have suggestions for improvements, please don't hesitate to create an issue [here](https://github.com/luost26/academic-homepage/issues/new).
+- **Blog:** `_posts/2026-12-20-desert-spring-reading.md` has
+  `published: false`. Set it to `true` to show the post again. The two example
+  posts are published.
+- **News:** removed from the homepage. The `_news/` files and
+  `_includes/widgets/news_card.html` are kept but not rendered; add the include
+  back to `index.html` to restore the card.
+- **Showcase:** the `Beyond work` cards in `_showcase/beyond/` have
+  `show: false`; the project cards have `homepage: true` and `show: false`
+  (they currently render only in the homepage Projects section). Set `show:
+  true` to show an item on Showcase. The three examples in
+  `_showcase/default/` are already visible.
 
-### FAQs
+## Optional fields
 
-- [Need blogging feature?](https://github.com/luost26/academic-homepage/issues/13#issuecomment-2646371324)
-- [How to show citation count for papers?](https://github.com/luost26/academic-homepage/issues/29#issuecomment-3222496187)
+Uncomment or add the corresponding fields in `_data/profile.yml`:
 
+- **Portrait:** replace `assets/images/photos/portrait.jpg` (or change
+  `portrait_url`) with your own photo.
+- **CV:** `cv_link` (a PDF under `assets/files/`).
+- **Social profiles:** `linkedin`, `gscholar`, `twitter`, `orcid`.
 
-## Getting Started
+The university crests are used for identification and can be replaced with the
+official brand assets if preferred.
 
-1. First, click the "Use this template" button to create a new repository. The name of the repository should be `<your-github-username>.github.io` (click [here](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#types-of-github-pages-sites) to learn more about naming a GitHub Pages repository).
+## Bilingual content
 
-### Running Locally (Debug & Preview)
+Visible text is normally written as a pair:
 
-2. Follow the **step 1** and **step 2** of the instruction [here](https://jekyllrb.com/docs/) to install prerequisites and jekyll.
+```yaml
+  - en: "English text"
+    zh: "中文文本"
+```
 
-3. Clone your forked repository to your local machine.
+Templates render both with `.lang-en` / `.lang-zh` spans, and `global.css` hides
+the inactive one. The About bio and blog post bodies still use HTML wrappers
+(`<div class="lang-en">` / `<div class="lang-zh">`).
 
-4. Run the following command in the root directory of the repository:
+Experience, Projects, and Self-media are different: write normal Markdown in
+the file body, with a standalone `**EN**` paragraph followed by the English
+text and a standalone `**ZH**` paragraph followed by the Chinese text. The
+`bilingual_markdown.html` include turns those markers into language wrappers, so
+paragraphs, lists, bold text and links all work without HTML.
 
-   ```bash
-   bundle exec jekyll serve
-   ```
+```markdown
+**EN**
 
-5. Browse to the displayed URL to see the website.
+First English paragraph.
 
+Second English paragraph.
 
-### Deploying to GitHub Pages
+- A bullet
+- Another bullet
 
-2. Go to the repository settings and enable GitHub Pages. Detailed instructions can be found [here](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#creating-your-site).
+**ZH**
 
-3. Navigate to your created website, and follow the instructions displayed on the homepage (if any) to finalize the setup.
+第一段中文。
 
+第二段中文。
+
+- 一个要点
+- 另一个要点
+```
+
+News and blog titles use `title_en` / `title_zh`. Blog posts also use
+`excerpt_en` / `excerpt_zh`.
+
+## Chinese typography
+
+Chinese-language pages use **LXGW WenKai (霞鹜文楷)**, loaded from the pinned
+`lxgw-wenkai-webfont@1.1.0` CDN (regular and bold). If the CDN is unavailable,
+the browser falls back to locally installed LXGW WenKai, PingFang SC, or
+Microsoft YaHei. English text keeps Lato. The font-family rule lives in
+`assets/css/global.css`; the CDN `<link>` tags are in the layouts.
+
+## Deployment
+
+The repository is the `LuckyFloraLu.github.io` GitHub Pages site. Push to `main`
+and GitHub Pages builds it with Jekyll.
+
+## Credits
+
+Based on [academic-homepage](https://github.com/luost26/academic-homepage)
+(MIT). Most of the template's demo publications, news, blog posts and showcase
+were replaced with Flora's own content; a few blog and showcase examples are
+kept as editable samples adapted to this site's Markdown format. The template's
+visual style, page structure, scripts and styling are otherwise kept; the
+content components were adapted to render the bilingual fields, and the
+Publications section and Layout 2 were removed.
+
+Chinese text uses [LXGW WenKai](https://github.com/lxgw/LxgwWenKai)
+(SIL Open Font License 1.1), distributed by the
+[lxgw-wenkai-webfont](https://github.com/chawyehsu/lxgw-wenkai-webfont) package.

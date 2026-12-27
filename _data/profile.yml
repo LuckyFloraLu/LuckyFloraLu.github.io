@@ -1,58 +1,84 @@
-primary_name: "Your Name"
+primary_name: "Flora Lu"
 secondary_name: ""
-navbar_name: "Your Name"
+navbar_name: "Flora Lu"
 
 positions:
-- name: Title or Position
-- name: Affiliation Name
-  logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
+  - en: "AI + Finance Systems Product Manager"
+    zh: "AI + 业财产品经理"
+  - en: "5 years in finance & systems delivery"
+    zh: "5 年财务与系统落地经验"
+  - en: "Beijing · Available immediately"
+    zh: "北京 · 可随时到岗"
 
+email: "floralu98@gmail.com"
+# Uncomment the fields you would like to show on the public site.
+github: "LuckyFloraLu"
+# linkedin: "your-linkedin-id"
+# twitter: "your_twitter_id"   # do not include the @
+# gscholar: "your-google-scholar-id"
+# orcid: "0000-0000-0000-0000"
 
-email: "your@email.com"
-# cv_link: link-to-your-cv-file
-gscholar: xFmQpf4AAAAJ  # This is an example, replace it with your own Google Scholar ID
-github: your_github_id
-twitter: your_twitter_id  # Do not include the '@' symbol
-# linkedin: your-linked-in-id
-# orcid: 0000-0000-0000-0000
+portrait_url: "/assets/images/photos/portrait.jpg"
+# portrait_caption: ""
+# cv_link: "/assets/files/Flora_Lu_CV.pdf"
 
 short_bio_text_justify: false
-short_bio: >-
-  <p>
-    A <a href="https://en.wikipedia.org/wiki/Bicolor_cat" target="_blank">bicolor cat</a> is a cat with white fur combined with fur of some other colour, for example solid black, tabby, or colourpointed.
-  </p>
-  <p>
-    There are various patterns of a bicolour cat. These range from the Van-patterned (colour on the crown of the head 
-    and the tail only) to a solid colour with a throat locket or medallion. Bicolour coats are found in many cat breeds, 
-    as well as being common in domestic longhair and domestic shorthair cats.
-  </p>
-
-portrait_url: /assets/images/photos/portrait.jpg
-portrait_caption: >-
-  Photo by Manja Vitolic on Unsplash (this caption is optional, comment it out to disable).
+short_bio:
+  en: >-
+    <p>I work at the intersection of <strong>finance</strong> and <strong>AI products</strong>, with five years of experience across internet finance, AI/To B and live-streaming. I have owned revenue, cost, consolidation and reconciliation, and co-led finance-systems projects such as a ~200-item LatAm payroll system and a bookkeeping migration to Oracle.</p>
+    <p>I hold an MSc in Informatics (Distinction) from Henley Business School, University of Reading. My thesis developed a <strong>3+1 diagnostic framework</strong> for finance–operations data, and I built <strong>HePai</strong>, a desktop tool that aligns dance-practice videos to the beat, with Codex/DeepSeek and Claude Code.</p>
+    <p>I am open to AI product, finance systems and finance BP roles.</p>
+  zh: >-
+    <p>我在<strong>财务</strong>与 <strong>AI 产品</strong>的交叉地带工作，拥有 5 年互联网财务、AI/To B 与直播出海经验。我曾负责收入、成本、合并与对账，并共同主导拉美近 200 个薪酬项的 Payroll 系统、代理记账迁移 Oracle 等业财项目。</p>
+    <p>我拥有雷丁大学亨利商学院信息学硕士学位（Distinction）。硕士论文提出了业财数据整合的 <strong>3+1 诊断框架</strong>；我也用 Codex/DeepSeek 与 Claude Code 做出了舞蹈视频抢拍对齐工具<strong>「合拍」</strong>。</p>
+    <p>我希望寻找 AI 产品、业财系统与财务 BP 方向的岗位。</p>
 
 education:
-- name: Massachusetts Institute of Technology
-  logo: /assets/images/badges/MIT_Social_circle.png
-  position: >- 
-    Department of Electrical Engineering and Computer Science <br/>
-    Ph.D. Student
-  date: Sep. 2024 - present
-- name: Peking University
-  logo: /assets/images/badges/PKU_red.png
-  position: B.S. in Computer Science
-  date: Sep. 2019 - Jul. 2021
+  - name:
+      en: "University of Reading · Henley Business School"
+      zh: "雷丁大学亨利商学院"
+    logo: "/assets/images/logos/university-of-reading.png"
+    dept:
+      en: "MSc Informatics"
+      zh: "MSc Informatics（信息科学）"
+    position:
+      en: "Distinction"
+      zh: "Distinction"
+    date: "2024.09 – 2026.12"
+  - name:
+      en: "Beijing Union University"
+      zh: "北京联合大学"
+    logo: "/assets/images/logos/beijing-union-university.png"
+    dept:
+      en: "Accounting (major) · Law (minor)"
+      zh: "会计学（主修）· 法学（辅修）"
+    position:
+      en: "Dual bachelor's"
+      zh: "双学士"
+    date: "2016.09 – 2020.07"
 
-# experience:
-# - name: Peking University
-#   logo: /assets/images/badges/PKU_red.png
-#   position: Research Intern
-#   date: Sep. 2019 - Jul. 2021
+# Experience now lives in _experience/*.md as Markdown files (one file per role).
 
 awards:
-- name: Award Name 2
-  date: 2024
-- name: Award Name 1 
-  date: 2021
-- name: A quick brown fox jumps over the lazy dog and runs away award
-  date: 2021
+  - name:
+      en: "Dean's Award for Best Overall Academic Achievement — sole recipient"
+      zh: "院长奖：最佳综合学术成就奖（全项目唯一获得者）"
+    date: "2024–2026"
+  - name:
+      en: "Best Progress Award (5 recipients company-wide)"
+      zh: "最佳进步奖（全公司 5 人获奖）"
+    date: "2021"
+  - name:
+      en: "National Encouragement Scholarship (three consecutive years)"
+      zh: "国家励志奖学金（连续三年）"
+    date: ""
+  - name:
+      en: "Outstanding Graduate · Top-10 University Party Member"
+      zh: "校优秀毕业生 · 校「十佳党员」"
+    date: ""
+  - name:
+      en: "National \"Teddy Cup\" Data Analysis Competition — Third Prize"
+      zh: "全国「泰迪杯」数据分析三等奖"
+    date: ""
+
+# Self-media now lives in _selfmedia/*.md as Markdown files.

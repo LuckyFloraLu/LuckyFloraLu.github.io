@@ -37,4 +37,6 @@ plugins:
 collections:
   - news
   - showcase
+  - experience
+  - selfmedia
   - posts

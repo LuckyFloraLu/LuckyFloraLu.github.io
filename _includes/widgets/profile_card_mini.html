@@ -29,7 +29,7 @@
                 <div class="row small">
                     <div class="col text-center">
                         {% for position in site.data.profile.positions %}
-                        {{ position.name }}<br/>
+                        <span class="lang-en">{{ position.en }}</span><span class="lang-zh">{{ position.zh }}</span><br/>
                         {% endfor %}
                     </div>
                 </div>
@@ -37,7 +37,7 @@
                 <div class="row small">
                     <div class="col text-center">
                         <a class="email-text" href="mailto:{{ site.data.profile.email | encode_email }}">
-                            {{ site.data.profile.email | replace: "@", "(at)" }}
+                            {{ site.data.profile.email }}
                         </a>
                     </div>
                 </div>
